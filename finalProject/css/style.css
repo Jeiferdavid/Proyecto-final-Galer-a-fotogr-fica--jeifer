@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería Responsive</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #dedede;
+    padding: 5px;
+    margin: 15px;
+    font-size: 25px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.95em;
+}
+
+h2 {
+    text-align: center;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile-first: una columna */
+    gap: 10px;
+}
+
+figure {
+    border: 5px solid blue;
+    border-radius: 35px;
+    padding: 10px;
+    text-align: center;
+    background-color: white;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 35px;
+}
+
+p {
+    text-align: center;
+    font-size: 1em;
+}
+
+/* TABLET 772px - Dos columnas */
+@media (min-width: 772px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+    }
+    figure {
+        border-radius: 50%; /* Circular */
+    }
+    figure:last-child {
+        grid-column: span 2; /* Ocupa ambas columnas */
+    }
+}
+
+/* PANTALLA GRANDE 992px */
+@media (min-width: 992px) {
+    figure {
+        border-radius: 0; /* Sin bordes redondeados */
+    }
+    figure:nth-child(3n) {
+        grid-column: span 2; /* Cada tercera figura ocupa dos columnas */
+    }
+}
+
+/* PREFERS REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* COLOR OSCURO */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #222;
+        color: #f0e68c; /* Texto claro amarillento */
+    }
+
+    figure {
+        background-color: #333; /* Fondo oscuro */
+        color: #f0e68c; /* Texto más claro */
+        border: 5px solid black; /* Borde negro */
+    }
+}
+</style>
+   </head>
+
+<body>
+
+<h1>Galería Responsive</h1>
+<p>Bienvenido a esta galería de imágenes responsive. Se adapta automáticamente a móviles, tablets y pantallas grandes usando un diseño moderno mobile-first.</p>
+
+<div class="container">
+
+    <figure>
+        <img src="https://picsum.photos/id/1015/600/400" alt="Paisaje montañoso con lago">
+        <figcaption>Paisaje montañoso</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://picsum.photos/id/1025/600/400" alt="Perro mirando fijamente">
+        <figcaption>Retrato de perro</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://picsum.photos/id/1043/600/400" alt="Carretera al atardecer">
+        <figcaption>Carretera al atardecer</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://picsum.photos/id/1062/600/400" alt="Playa tropical">
+        <figcaption>Playa tropical</figcaption>
+    </figure>
+
+    <figure>
+        <img src="https://picsum.photos/id/1039/600/400" alt="Selva con neblina">
+        <figcaption>Selva con neblina</figcaption>
+    </figure>
+
+</div>
+
+</body>
+</html>
